@@ -1,0 +1,28 @@
+# Secrets, Signing Keys & Credentials
+keystore/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# Personal Subscription Backups & Exports
+*_backup*.json
+*subscriptions*.json
+*.zip
+
+# Build Outputs, Archives & Temporary Work Files
+dist/
+old_versions/
+reddit_release/
+work/
+baseline/*.apk
+
+# Downloaded Build Tool JARs & Node Dependencies
+tools/*.jar
+tools/.sdk-cache/
+js-src/node_modules/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.log
