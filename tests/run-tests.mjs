@@ -54,6 +54,7 @@ const { MyFeedSession, getNextEligibleFeedVideo } = await import('../js-src/feed
 const { filterAndPairSpeedActions } = await import('../js-src/ytUI.js');
 const { extractAssignedFunctions } = await import('../js-src/astScan.js');
 const { hasChannel, invalidateFeedStoreCache } = await import('../js-src/feedStore.js');
+const { applyPlayerActionPatches, refreshPlayerActionsUI } = await import('../js-src/customUI.js');
 
 let passed = 0;
 function test(name, fn) {
@@ -993,6 +994,23 @@ test('MyFeedSession orders newest first, dedupes IDs, and autoplay skips complet
     'transformJson must also add + My Feed into tc.engagementActions'
   );
 
+  // Verify WatchNext fallback ALSO inserts Speed for videos WITHOUT captions
+  const tcNoCcWatch = transformJson({
+    transportControls: {
+      transportControlsRenderer: {
+        settingActions: [
+          { type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS', button: { buttonRenderer: { icon: { iconType: 'SETTINGS' } } } }
+        ]
+      }
+    }
+  });
+  const tcNoCcTypes = tcNoCcWatch.transportControls.transportControlsRenderer.settingActions.map((x) => x.type);
+  assert.deepEqual(
+    tcNoCcTypes,
+    ['TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED', 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS'],
+    'WatchNext fallback must insert Speed before Settings when no captions exist'
+  );
+
   const extracted = extractAssignedFunctions(
     'class X{constructor(a){this.ea=(()=>{return this.props.data.engagementActions;})();this.la=(()=>{return TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS;})();}}'
   );
@@ -1023,6 +1041,104 @@ test('MyFeedSession orders newest first, dedupes IDs, and autoplay skips complet
   delete window.__tzBlockedAutoplayIds;
   delete window.__tzMyFeedQueue;
   delete window.tzBridge;
+});
+
+test('customUI prototype & constructor patch shows 1.5x pill beside CC for lexical callers and updates immediately', () => {
+  configWrite('enablePatchingVideoPlayer', true);
+  configWrite('enableSpeedControlsButton', true);
+  configWrite('videoSpeed', 1);
+
+  class FakeKU {
+    constructor(props) {
+      this.props = props;
+      this.state = { hE: props.captionsAvailable, isAdActive: false, selectedIndex: 0 };
+      this.el = { isConnected: true };
+      this.renders = [];
+      this.Z = () => this.props.data.settingActions || [];
+      this.la = () => {
+        const list = this.Z();
+        const hasCc = this.state.hE;
+        return list.filter((g) => {
+          if (g.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_CAPTIONS' && !hasCc) return false;
+          if (g.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS') return !this.state.isAdActive;
+          return true;
+        });
+      };
+      this.ea = () => (this.props.data.engagementActions || []).slice();
+      this.A = () => (this.props.data.promotedActions || []).slice();
+    }
+    fa() {}
+    Da() {}
+    K(delta) {
+      this.state = Object.assign({}, this.state, delta);
+      this.renders.push(this.template());
+    }
+    template() {
+      const rightBtns = this.la().map((entry, idx) => ({
+        type: 'BUTTON',
+        props: { data: entry.button?.buttonRenderer || entry.button?.toggleButtonRenderer, shape: 6, hb: 'plain', focused: idx === this.state.selectedIndex },
+        children: []
+      }));
+      const engBtns = this.ea().map((entry) => ({
+        type: 'BUTTON',
+        props: { data: entry.button?.buttonRenderer, shape: 6, hb: 'plain' },
+        children: []
+      }));
+      return {
+        type: 'host',
+        props: {},
+        children: [
+          { type: 'div', props: { className: ['clJQEe', 'Meo7z'] }, children: [engBtns] },
+          { type: 'div', props: { className: ['clJQEe', 'eJXGSd'] }, children: [rightBtns] }
+        ]
+      };
+    }
+  }
+
+  const fakeMappings = new Map([['uhW9oe', { type: 'mapping', value: FakeKU }]]);
+  const prevYttv = window._yttv;
+  window._yttv = { kU: FakeKU, F: { mappings: fakeMappings } };
+  try {
+    assert.equal(applyPlayerActionPatches(window._yttv), 1, 'Should patch real kU class shape');
+    const baseData = {
+      engagementActions: [{ type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_LIKE_BUTTON', button: { buttonRenderer: { text: { runs: [{ text: 'Like' }] } } } }],
+      settingActions: [
+        { type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_CAPTIONS', button: { toggleButtonRenderer: { icon: { iconType: 'CAPTIONS' } } } },
+        { type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS', button: { buttonRenderer: { icon: { iconType: 'SETTINGS' } } } }
+      ]
+    };
+    const instWithCc = new FakeKU({ data: baseData, captionsAvailable: true });
+    instWithCc.fa();
+    const v1 = instWithCc.template();
+    const eJXGSd1 = v1.children[1].children[0];
+    assert.equal(eJXGSd1.length, 3, 'Captions + Speed + Settings = 3 buttons');
+    assert.equal(eJXGSd1[0].props.data.icon.iconType, 'CAPTIONS');
+    assert.equal(eJXGSd1[1].props.data.text.runs[0].text, '1x');
+    assert.equal(eJXGSd1[1].props.shape, 1, 'Speed button must use shape 1 so text is always visible');
+    assert.equal(eJXGSd1[1].props.hb, 'tonal');
+    assert.equal(eJXGSd1[2].props.data.icon.iconType, 'SETTINGS');
+
+    configWrite('videoSpeed', 1.5);
+    refreshPlayerActionsUI();
+    const v2 = instWithCc.renders[instWithCc.renders.length - 1];
+    const eJXGSd2 = v2.children[1].children[0];
+    assert.equal(eJXGSd2.length, 3, 'Must never duplicate Speed button after speed change');
+    assert.equal(eJXGSd2[1].props.data.text.runs[0].text, '1.5x');
+    assert.equal(eJXGSd2[1].props.shape, 1);
+
+    const instNoCc = new FakeKU({ data: baseData, captionsAvailable: false });
+    instNoCc.fa();
+    const vNoCc = instNoCc.template();
+    const eNoCc = vNoCc.children[1].children[0];
+    assert.equal(eNoCc.length, 2, 'No captions -> [1.5x, Settings]');
+    assert.equal(eNoCc[0].props.data.text.runs[0].text, '1.5x');
+    assert.equal(eNoCc[0].props.shape, 1);
+    assert.equal(eNoCc[1].props.data.icon.iconType, 'SETTINGS');
+    instWithCc.Da();
+    instNoCc.Da();
+  } finally {
+    window._yttv = prevYttv;
+  }
 });
 
 console.log(`\nALL ${passed} SOURCE TESTS PASSED!`);

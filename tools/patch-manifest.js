@@ -54,7 +54,7 @@ const replacements = new Map([
   ['io.gh.reisxd.tizentube.cobalt', 'com.tztube.lite'],
   ['io.gh.reisxd.tizentube.cobalt.fileprovider', 'com.tztube.lite.fileprovider'],
   ['TizenTube', 'TZ-Tube Lite'],
-  ['2.0.3', '1.4.6']
+  ['2.0.3', '1.4.7']
 ]);
 
 for (let i = 0; i < strings.length; i++) {
@@ -185,7 +185,7 @@ while (pos < buf.length) {
     }
 
     if (elemName === 'manifest' && attrs.versionCode) {
-      chunk.writeInt32LE(10406, attrs.versionCode.aOff + 16);
+      chunk.writeInt32LE(10407, attrs.versionCode.aOff + 16);
     }
     if (elemName === 'application' && attrs.debuggable) {
       chunk.writeInt32LE(0, attrs.debuggable.aOff + 16);

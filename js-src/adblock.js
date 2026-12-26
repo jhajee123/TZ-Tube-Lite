@@ -526,19 +526,25 @@ export function transformJson(r) {
     if (tc) {
       const showSpeed = configRead('enableSpeedControlsButton') && configRead('enablePatchingVideoPlayer');
       const speedVal = configRead('videoSpeed');
-      const listKeys = ['engagementActions', 'buttons', 'promotedActions'];
-      const ccListKey = listKeys.find((k) => Array.isArray(tc[k]) && tc[k].some(isCaptionsAction)) || null;
+      const listKeys = ['settingActions', 'engagementActions', 'buttons', 'promotedActions'];
+      const targetSpeedKey =
+        listKeys.find((k) => Array.isArray(tc[k]) && tc[k].some(isCaptionsAction)) ||
+        ['settingActions', 'buttons', 'engagementActions'].find((k) => Array.isArray(tc[k])) ||
+        null;
       const myFeedBtn = configRead('enablePatchingVideoPlayer')
         ? makeMyFeedActionButton(hasChannel(window.__tzCurrentVideoChannel?.id || ''))
         : null;
       for (const listKey of listKeys) {
         if (Array.isArray(tc[listKey])) {
           tc[listKey] = filterAndPairSpeedActions(tc[listKey], {
-            includeSpeed: showSpeed && listKey === ccListKey,
+            includeSpeed: showSpeed && listKey === targetSpeedKey,
             speed: speedVal,
             myFeedButton: listKey === 'engagementActions' ? myFeedBtn : null
           });
         }
+      }
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('tz-refresh-player-actions')); } catch {}
       }
       if (Array.isArray(tc.promotedActions) && configRead('enableSponsorBlockHighlight')) {
         const hl = window?.sponsorblock?.segments?.find((s) => s.category === 'poi_highlight');

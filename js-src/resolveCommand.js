@@ -1,6 +1,7 @@
 import { configWrite, configRead } from './config.js';
 import modernUI, { optionShow } from './settings.js';
-import { speedSettings } from './speedControl.js';
+import { applyPlaybackSpeed, speedSettings } from './speedControl.js';
+import { refreshPlayerActionsUI } from './customUI.js';
 import { buttonItem, showToast } from './ytUI.js';
 import showGuideSettings, {
   openSidebarItemMenu,
@@ -304,8 +305,8 @@ function customAction(action, parameters) {
       speedSettings();
       break;
     case 'SET_PLAYER_SPEED': {
-      const v = document.querySelector('video');
-      if (v) v.playbackRate = Number(parameters);
+      applyPlaybackSpeed(Number(parameters));
+      refreshPlayerActionsUI();
       break;
     }
     case 'SHOW_GUIDE_SETTINGS':
@@ -339,6 +340,7 @@ function customAction(action, parameters) {
       break;
     case 'TOGGLE_CURRENT_CHANNEL_MYFEED':
       toggleChannelSub(window.__tzCurrentVideoChannel);
+      refreshPlayerActionsUI();
       break;
     case 'TOGGLE_BROWSE_CHANNEL_MYFEED':
       toggleChannelSub(window.__tzCurrentBrowseChannel);

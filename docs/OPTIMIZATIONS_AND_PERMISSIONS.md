@@ -42,7 +42,7 @@ Because YouTube TV renders its core application bundle remotely from `https://ww
 
 ## 3. Android Permissions Comparison (18 Baseline Entries -> 5 Retained)
 
-| Permission | Baseline (`v2.0.3`) | TZ-Tube Lite (`v1.4.6`) | Rationale |
+| Permission | Baseline (`v2.0.3`) | TZ-Tube Lite (`v1.4.7`) | Rationale |
 |---|---|---|---|
 | `android.permission.INTERNET` | Present | **Retained** | Playback, SponsorBlock, InnerTube/RSS feeds, LAN QR sync. |
 | `android.permission.ACCESS_NETWORK_STATE` | Declared twice | **Retained (deduped)** | Connectivity monitoring. |

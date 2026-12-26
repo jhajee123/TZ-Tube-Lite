@@ -1116,8 +1116,8 @@ public class TzTubeBridge implements CobaltJavaScriptAndroidObject {
       long httpCacheBytes = dirSize(mContext.getCacheDir()) + dirSize(mContext.getCodeCacheDir());
       long feedCacheBytes = mStore.getFeedCacheBytes();
 
-      o.put("appVersion", "1.4.6");
-      o.put("upstreamCobalt", "TizenTube Cobalt v2.0.3 (Cobalt 27.lts.10 / Chromium M138)");
+      o.put("appVersion", "1.4.7");
+      o.put("upstreamCobalt", "TizenTube Cobalt v2.0.3 (Cobalt 27.lts.10 / Chromium 138.0.7204.311)");
       o.put("model", Build.MANUFACTURER + " " + Build.MODEL);
       o.put("androidVersion", Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ")");
       o.put("abi", Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "unknown");

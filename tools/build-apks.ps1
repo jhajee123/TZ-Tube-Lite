@@ -75,7 +75,7 @@ $KeytoolExe = Resolve-JdkTool "keytool.exe"
 New-Item -ItemType Directory -Force -Path $Work, $DistDir, $OldVersionsDir, $KeyDir | Out-Null
 
 # Archive older-version APKs from dist/ instead of deleting them
-$BuildVersionTag = "v1.4.6"
+$BuildVersionTag = "v1.4.7"
 Get-ChildItem -Path $DistDir -Filter "*.apk" -File -ErrorAction SilentlyContinue | Where-Object {
     $_.Name -notlike "*-$BuildVersionTag-*"
 } | ForEach-Object {

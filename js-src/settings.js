@@ -166,13 +166,13 @@ function getSettingsTree() {
     },
     {
       name: 'About',
-      subtitle: 'TZ-Tube Lite v1.4.6 • Open-Source Licences',
+      subtitle: 'TZ-Tube Lite v1.4.7 • Open-Source Licences',
       icon: 'INFO',
       value: null,
       menuId: 'tz-about',
       menuHeader: { title: 'About TZ-Tube Lite', subtitle: 'Lightweight Android TV YouTube Client' },
       options: [
-        { name: 'TZ-Tube Lite Version: 1.4.6 (com.tztube.lite)', icon: 'INFO', value: null, action: { customAction: { action: 'NOOP' } } },
+        { name: 'TZ-Tube Lite Version: 1.4.7 (com.tztube.lite)', icon: 'INFO', value: null, action: { customAction: { action: 'NOOP' } } },
         { name: 'Base: TizenTube Cobalt v2.0.3 (Cobalt 27.lts.10 / Chromium 138.0.7204.311)', icon: 'INFO', value: null, action: { customAction: { action: 'NOOP' } } },
         { name: 'Licences: Combined APK/JS (GPL-3.0-only), TizenTube (GPL-3.0-only), TizenTubeCobalt & Cobalt (Apache-2.0), Chromium (BSD-3-Clause), NewPipe format (GPL-3.0-or-later), SponsorBlock (LGPL-3.0). Full texts in APK assets/.', icon: 'INFO', value: null, action: { customAction: { action: 'NOOP' } } }
       ]

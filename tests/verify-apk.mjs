@@ -33,9 +33,9 @@ test('Built APKs satisfy identity, single-ABI, non-debuggable, 5-permission, and
   const aapt2 = path.join(btRoot, btDirs[0], process.platform === 'win32' ? 'aapt2.exe' : 'aapt2');
 
   const expectedApks = [
-    { file: 'TZ-Tube-Lite-v1.4.6-arm.apk', abi: 'armeabi-v7a', baseline: 'cobalt-arm.apk' },
-    { file: 'TZ-Tube-Lite-v1.4.6-arm64.apk', abi: 'arm64-v8a', baseline: 'cobalt-arm64.apk' },
-    { file: 'TZ-Tube-Lite-v1.4.6-tablet-arm64.apk', abi: 'arm64-v8a', baseline: 'cobalt-arm64.apk' }
+    { file: 'TZ-Tube-Lite-v1.4.7-arm.apk', abi: 'armeabi-v7a', baseline: 'cobalt-arm.apk' },
+    { file: 'TZ-Tube-Lite-v1.4.7-arm64.apk', abi: 'arm64-v8a', baseline: 'cobalt-arm64.apk' },
+    { file: 'TZ-Tube-Lite-v1.4.7-tablet-arm64.apk', abi: 'arm64-v8a', baseline: 'cobalt-arm64.apk' }
   ];
 
   const expectedPerms = [
@@ -61,7 +61,7 @@ test('Built APKs satisfy identity, single-ABI, non-debuggable, 5-permission, and
     assert.ok(outSize < baseSize, `${spec.file} (${outSize}) must be smaller than baseline (${baseSize})`);
 
     const badging = execFileSync(aapt2, ['dump', 'badging', apkPath], { encoding: 'utf8' });
-    assert.ok(badging.includes("package: name='com.tztube.lite' versionCode='10406' versionName='1.4.6'"), `Bad package metadata in ${spec.file}`);
+    assert.ok(badging.includes("package: name='com.tztube.lite' versionCode='10407' versionName='1.4.7'"), `Bad package metadata in ${spec.file}`);
     assert.ok(badging.includes("application-label:'TZ-Tube Lite'"), `Missing TZ-Tube Lite label in ${spec.file}`);
     assert.equal(badging.includes('application-debuggable'), false, `${spec.file} must not be debuggable`);
     assert.ok(badging.includes(`native-code: '${spec.abi}'`), `${spec.file} must contain only ${spec.abi}`);

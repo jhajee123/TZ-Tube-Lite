@@ -1,6 +1,6 @@
 # Third-Party Licences, Upstream Versions & Attribution
 
-TZ-Tube Lite (`v1.4.6`) builds upon and adapts the open-source projects listed below. All required copyright notices and full licence texts accompany both this source repository ([LICENSE](LICENSE), [APACHE-2.0.txt](APACHE-2.0.txt), `THIRD_PARTY_LICENSES.md`) and every built APK under `assets/` (`assets/LICENSE`, `assets/APACHE-2.0.txt`, `assets/THIRD_PARTY_LICENSES.md`).
+TZ-Tube Lite (`v1.4.7`) builds upon and adapts the open-source projects listed below. All required copyright notices and full licence texts accompany both this source repository ([LICENSE](LICENSE), [APACHE-2.0.txt](APACHE-2.0.txt), `THIRD_PARTY_LICENSES.md`) and every built APK under `assets/` (`assets/LICENSE`, `assets/APACHE-2.0.txt`, `assets/THIRD_PARTY_LICENSES.md`).
 
 > **Combined Work Licence (`GPL-3.0-only`):** Because TZ-Tube Lite incorporates `GPL-3.0-only` code/adaptations from `@foxreis/tizentube@1.15.2` together with `GPL-3.0-or-later` compatible NewPipe schema code and permissive Apache-2.0 / BSD-3-Clause components into a single application, TZ-Tube Lite as a whole is licensed under **GNU General Public License v3.0 only (`GPL-3.0-only`)**.
 
@@ -26,8 +26,8 @@ TZ-Tube Lite (`v1.4.6`) builds upon and adapts the open-source projects listed b
 
 ### C. TizenTube Cobalt (`v2.0.3`), Cobalt (`27.lts.10`), Chromium (`138.0.7204.311`) & `libchrobalt.so`
 - **Repository:** https://github.com/reisxd/TizenTubeCobalt.git
-- **Release Tag / APK Version:** `v2.0.3` (`io.gh.reisxd.tizentube.cobalt`, `versionCode = 203`)
-- **Commit:** `295b61e59a11716d0e2050a018b0ae7ac2b90c90`
+- **Release Tag / APK Version:** `v2.0.3` (`io.gh.reisxd.tizentube.cobalt`, `versionCode = 203`, git tag `9809b5aae6d820c852bc6cf7095304fb1c92f31a`)
+- **Version Bump Commit:** `295b61e59a11716d0e2050a018b0ae7ac2b90c90` (`cobalt/android/BUILD.gn` `version_name = "2.0.3"`)
 - **Cobalt Engine (`cobalt/version.h`):** `COBALT_VERSION "27.lts.10"` (`Apache-2.0`, Copyright 2015–2026 The Cobalt Authors; full text in [APACHE-2.0.txt](APACHE-2.0.txt))
 - **Chromium Base (`chrome/VERSION` & `cobalt/LASTCHANGE.chromium`):** `138.0.7204.311` (`LASTCHANGE = f14590bbe48717072eb271d6c5ff6b7e88135a1d`, 2026; `BSD-3-Clause`, Copyright 2015 The Chromium Authors & 2006–2009 The ChromiumOS Authors)
 - **TizenTube Cobalt Additions (`h5vcc_tizentube`, `DIALServer`, `DiscoveryServer`, `BaseStarboardBridge` hooks):** Copyright (c) 2026 Reis Can (`reisxd`) — **Apache License 2.0** (full text in [APACHE-2.0.txt](APACHE-2.0.txt))

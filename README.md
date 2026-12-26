@@ -1,4 +1,4 @@
-# TZ-Tube Lite (`v1.4.6`)
+# TZ-Tube Lite (`v1.4.7`)
 
 A lightweight modification of [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) (`v2.0.3` / Cobalt `27.lts.10` / Chromium `138.0.7204.311`) tuned for **1080p Full HD, 1 GB RAM Android TVs / Google TVs**, adding a private NewPipe-compatible curated feed (**My Feed**) without modifying your Google YouTube subscriptions.
 
@@ -11,7 +11,7 @@ A lightweight modification of [TizenTube Cobalt](https://github.com/reisxd/Tizen
   - Caps video streams and quality selection at `1080p` (`1440p/4K/8K` stripped; automatic fallback to `720p/480p/360p`).
   - Hardware-first `MediaCodecPolicy` prioritizes hardware decoders while keeping software fallback if no HW decoder exists for a MIME type.
   - Cobalt/V8 1 GB RAM flags: `--enable-low-end-device-mode`, `--num-raster-threads=1`, `LimitImageDecodeCacheSize:mb/12`, `--optimize-for-size --max-old-space-size=160`, and `24 MB` video buffer cap.
-  - Restricts selectable playback speeds to `0.75x`, `1x`, `1.25x`, `1.5x`, `2x`, paired beside `CC` in player controls (`Super Thanks` removed).
+  - Restricts selectable playback speeds to `0.75x`, `1x`, `1.25x`, `1.5x`, `2x`, rendered as a live tonal capsule pill (`1x` / `1.5x`) beside `CC` in player controls (`Super Thanks` removed).
 - **Removed Bloat & Reduced Permissions (`18 -> 5`):**
   - Bundles `assets/u.js` offline inside the APK (`libchrobalt.so` CDN fetch & jsDelivr alert disabled via `tools/patch-so.js`).
   - Excludes `DeArrow`, in-app auto-updater (`installAppFromURL` returns `false`), Picture-in-Picture, `libchrome_crashpad_handler.so`, `AdvertisingId` background polling, XR/Play Services metadata, test services, and non-English Android UI locales (`aapt2 optimize -c en`).
@@ -88,9 +88,9 @@ node tests\verify-apk.mjs
 ```
 
 Outputs are written to `dist/`:
-- `TZ-Tube-Lite-v1.4.6-arm.apk` (`armeabi-v7a` — recommended for most 1 GB RAM Android TVs)
-- `TZ-Tube-Lite-v1.4.6-arm64.apk` (`arm64-v8a`)
-- `TZ-Tube-Lite-v1.4.6-tablet-arm64.apk` (when `-Tablet` is passed)
+- `TZ-Tube-Lite-v1.4.7-arm.apk` (`armeabi-v7a` — recommended for most 1 GB RAM Android TVs)
+- `TZ-Tube-Lite-v1.4.7-arm64.apk` (`arm64-v8a`)
+- `TZ-Tube-Lite-v1.4.7-tablet-arm64.apk` (when `-Tablet` is passed)
 
 Every built APK bundles `assets/LICENSE`, `assets/APACHE-2.0.txt`, and `assets/THIRD_PARTY_LICENSES.md` so copyright and licence notices always travel with the binary.
 
@@ -103,10 +103,10 @@ Every built APK bundles `assets/LICENSE`, `assets/APACHE-2.0.txt`, and `assets/T
 adb shell getprop ro.product.cpu.abilist
 
 # Install alongside original TizenTube Cobalt
-adb install dist\TZ-Tube-Lite-v1.4.6-arm.apk
+adb install dist\TZ-Tube-Lite-v1.4.7-arm.apk
 
 # Update later without losing subscriptions or login
-adb install -r dist\TZ-Tube-Lite-v1.4.6-arm.apk
+adb install -r dist\TZ-Tube-Lite-v1.4.7-arm.apk
 ```
 
 ---
@@ -127,7 +127,7 @@ adb install -r dist\TZ-Tube-Lite-v1.4.6-arm.apk
 - **Minimum Android version:** Android 7.0 (`minSdkVersion = 24`); ARMv7 and ARM64 only (no x86/x86_64 builds).
 - **YouTube TV web bundle dependency:** Runtime filters (`adblock.js`, `customUI.js`, `feedExtractor.js`) rely on YouTube TV's remotely served `youtube.com/tv` scripts/JSON schemas, which can change upstream.
 - **Local watched state:** Watched indicators in My Feed track local playback per profile rather than querying full Google Watch History across channels.
-- **Physical TV verification:** `v1.4.6` passed all local automated checks; hardware `1080p60` decoding, real 1 GB TV memory usage, voice search, DIAL casting, and physical phone-to-TV LAN sync should be verified on target hardware.
+- **Physical TV verification:** `v1.4.7` passed local automated checks and live Chrome `youtube.com/tv` DOM/D-pad checks (`CC` + `1.5x` pill); hardware `1080p60` decoding, real 1 GB TV memory usage, voice search, DIAL casting, and physical phone-to-TV LAN sync should be verified on target hardware.
 
 ---
 

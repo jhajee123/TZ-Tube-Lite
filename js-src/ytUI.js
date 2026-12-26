@@ -205,12 +205,17 @@ export function makeMyFeedActionButton(added = false) {
 
 export function makeSpeedActionButton(speed = 1) {
   const s = Number(speed) || 1;
+  const label = `${s}x`;
   return {
     type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
     button: {
-      buttonRenderer: ButtonRenderer(false, `Speed (${s}x)`, 'SPEEDOMETER', {
-        customAction: { action: 'TZ_SPEED_SETTINGS_SHOW' }
-      })
+      buttonRenderer: {
+        ...ButtonRenderer(false, label, 'SPEEDOMETER', {
+          customAction: { action: 'TZ_SPEED_SETTINGS_SHOW' }
+        }),
+        tooltip: `Playback speed (${label})`,
+        accessibilityData: { accessibilityData: { label: `Playback speed ${label}` } }
+      }
     }
   };
 }
